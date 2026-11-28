@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepu Hardware & Electronics Store | दीपु हार्डवेयर एवं इलेक्ट्रॉनिक्स</title>
+<meta name="description" content="सब्सिबल पम्प, पानी की फिटिंग, वायर, पेन्ट और हार्डवेयर - थोक रेट पर। हरफली, पलवल।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens ===== */
+:root{--navy:#0b2545;--navy2:#13315c;--amber:#f5a300;--ink:#1b2430;--mute:#5b6676;--line:#dfe4ec;--bg:#f5f7fa;--ok:#188a4a;--bad:#c62828;--r:8px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:Mukta,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit}h1,h2,h3{line-height:1.2;margin:0 0 .5em;color:var(--navy)}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.btn{display:inline-block;border:0;border-radius:var(--r);padding:10px 16px;font:600 15px Mukta,sans-serif;cursor:pointer;text-decoration:none;background:var(--amber);color:var(--navy)}
+.btn.alt{background:var(--navy);color:#fff}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}.btn.sm{padding:5px 10px;font-size:13px}.btn.red{background:var(--bad);color:#fff}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.promo{background:var(--amber);color:var(--navy);text-align:center;font-weight:600;font-size:14px;padding:6px 10px}
+/* ===== Nav ===== */
+header.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto}.logo span{color:var(--amber)}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}.nav nav a{text-decoration:none;padding:6px 10px;border-radius:6px;font-size:15px}.nav nav a:hover{background:var(--navy2)}
+@media(max-width:700px){.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px}.nav nav a{white-space:nowrap}}
+/* ===== Storefront ===== */
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:48px 0}
+.hero h1{color:#fff;font-size:clamp(28px,5vw,46px)}.hero p{max-width:560px;color:#cdd7e6;font-size:18px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#cdd7e6;font-size:15px}.trust b{color:var(--amber)}
+section.sec{padding:44px 0}section.sec.gray{background:var(--bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;cursor:pointer;font:600 14px Mukta}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:var(--r);padding:14px}
+.card h3{font-size:17px;margin-bottom:4px}.card small{color:var(--mute)}.card .btn{margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+iframe{width:100%;height:320px;border:1px solid var(--line);border-radius:var(--r)}
+footer{background:var(--navy);color:#cdd7e6;padding:24px 0;font-size:14px}
+.fab{position:fixed;right:14px;bottom:14px;z-index:15;background:#25d366;color:#fff;border-radius:99px;padding:12px 18px;font-weight:800;text-decoration:none;box-shadow:0 3px 10px #0004}
+/* ===== Billing app ===== */
+#billing{display:none;background:var(--bg);min-height:100vh;padding:16px 0 60px}
+body.bill-mode #store,body.bill-mode .promo{display:none}body.bill-mode #billing{display:block}
+.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.tabs .btn{background:#fff;border:1px solid var(--line)}.tabs .btn.on{background:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{font-size:13px;font-weight:600;color:var(--mute);display:block}
+input,select,textarea{width:100%;padding:9px;border:1px solid #c5ccd8;border-radius:6px;font:16px Mukta,sans-serif;background:#fff}
+.row{display:grid;grid-template-columns:3fr 1.6fr .9fr 1fr 1.2fr 1fr auto;gap:6px;align-items:center;margin-bottom:8px}
+@media(max-width:760px){.row{grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);padding:8px}.row .n{grid-column:1/-1}.row .a{text-align:right}}
+.a{font-weight:800;text-align:right}
+.sum{max-width:380px;margin-left:auto}.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .g{font-size:20px;font-weight:800;border-top:2px solid var(--navy);margin-top:4px;padding-top:6px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:var(--bg)}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;font-weight:800;color:#fff}.tag.Paid{background:var(--ok)}.tag.Unpaid{background:var(--bad)}.tag.Partial{background:#d98200}.tag.Estimate{background:#5b6676}.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.kpi div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:var(--r);padding:12px}.kpi b{display:block;font-size:22px;color:var(--navy)}.kpi small{color:var(--mute)}.low{color:var(--bad);font-weight:800}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:16px}
+.modal.on{display:flex}.box{background:#fff;border-radius:var(--r);padding:18px;width:100%;max-width:420px;margin:auto}.box.wide{max-width:880px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:8px;display:none;z-index:99}
+/* ===== Invoice (screen + print) ===== */
+.inv{font-family:Arial,sans-serif;color:#000;font-size:13px;background:#fff}
+.inv.a4{width:100%;max-width:780px;margin:auto;padding:10px;border:1px solid #000}.inv.th{width:72mm;font-size:11px;margin:auto}
+.inv h2{margin:0;color:#000;text-align:center;font-size:20px}.inv.th h2{font-size:15px}
+.inv .c{text-align:center}.inv .m{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0}
+.inv table{font-size:inherit}.inv th,.inv td{border:1px solid #888;padding:4px;white-space:normal}.inv.th th,.inv.th td{border:0;border-bottom:1px dashed #666;padding:2px}
+.inv .tot{margin-left:auto;width:250px;max-width:100%}.inv.th .tot{width:100%}.inv .tot div{display:flex;justify-content:space-between}.inv .gt{font-weight:800;font-size:1.15em;border-top:2px solid #000}
+.inv .terms{font-size:.85em;margin-top:8px;border-top:1px dashed #666;padding-top:4px}
+#printArea{display:none}
+@media print{
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important}body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="promo">🔥 सब्सिबल पम्प व इलेक्ट्रिक सामान पर थोक रेट डिस्काउंट | Call: <a href="tel:+917827803510">+91 7827803510</a></div>
+
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top" data-home>DEEPU <span>HARDWARE</span></a>
+ <nav>
+  <a href="#hero" data-home>होम</a><a href="#products" data-home>उत्पाद</a><a href="#technicians" data-home>कारीगर</a><a href="#location" data-home>लोकेशन</a>
+  <a href="tel:+917827803510">📞 कॉल</a>
+ </nav>
+ <button class="btn sm" id="billBtn">🧾 Billing / Create Invoice</button>
+</div></header>
+
+<!-- ================= STOREFRONT ================= -->
+<main id="store">
+<section class="hero" id="hero"><div class="wrap">
+ <h1>दीपु हार्डवेयर एवं इलेक्ट्रॉनिक्स स्टोर</h1>
+ <p>सब्सिबल पम्प, पानी की फिटिंग, Polycab वायर, ब्रांडेड पेन्ट और हार्डवेयर का पूरा सामान - थोक दामों पर, एक ही छत के नीचे।</p>
+ <div class="cta"><a class="btn" href="#products">सामान देखें</a><a class="btn ghost" href="https://wa.me/917827803510?text=Hello%20Deepu%20Hardware!" target="_blank" rel="noopener">WhatsApp पर पूछें</a></div>
+ <div class="trust"><span><b>15+</b> वर्षों का विश्वास</span><span><b>100%</b> ओरिजिनल ब्रांड</span><span><b>9 AM–9 PM</b> रोज़ खुला</span><span id="openNow"></span></div>
+</div></section>
+
+<section class="sec" id="products"><div class="wrap">
+ <h2>उत्पाद कैटलॉग (थोक रेट)</h2>
+ <p style="color:var(--mute)">लाइव रेट जानने के लिए "रेट पूछें" दबाएं।</p>
+ <input id="q" placeholder="🔍 सामान खोजें..." aria-label="Search products" style="max-width:360px">
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="pgrid"></div>
+ <p id="pnone" hidden>कोई उत्पाद नहीं मिला। कृपया दूसरा शब्द खोजें।</p>
+</div></section>
+
+<section class="sec gray" id="technicians"><div class="wrap">
+ <h2>कुशल कारीगर बुक करें</h2>
+ <div class="grid" id="tgrid"></div>
+</div></section>
+
+<section class="sec" id="location"><div class="wrap two">
+ <div>
+  <h2>लोकेशन एवं संपर्क</h2>
+  <p><b>पता:</b><br>न्यू दुर्गा कालोनी, गांव हरफली, छपरौला रोड़, जिला पलवल, हरियाणा (121102)</p>
+  <p><b>प्रोप्राइटर:</b> पप्पू एवं संतोष</p>
+  <p><b>फोन:</b> <a href="tel:+917827803510">+91 7827803510</a>, <a href="tel:+919810195698">+91 9810195698</a></p>
+  <p><b>समय:</b> सोमवार–रविवार, 9:00 AM – 9:00 PM</p>
+  <a class="btn" href="https://maps.google.com/?q=DEEPU+hardware+electronics+store+Harphali+Palwal+Haryana" target="_blank" rel="noopener">दिशा (Directions)</a>
+  <a class="btn alt" href="https://wa.me/917827803510" target="_blank" rel="noopener">WhatsApp</a>
+ </div>
+ <iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=DEEPU+hardware+electronics+store+Harphali+Palwal+Haryana&output=embed"></iframe>
+</div></section>
+<footer><div class="wrap">© 2026 Deepu Hardware & Electronics Store · प्रोप्राइटर: पप्पू एवं संतोष · हरफली, पलवल</div></footer>
+<a class="fab" href="https://wa.me/917827803510?text=Hello%20Deepu%20Hardware!" target="_blank" rel="noopener">WhatsApp</a>
+</main>
+
+<!-- ================= BILLING (owner only) ================= -->
+<main id="billing"><div class="wrap">
+ <div class="bar"><h2 style="margin:0;margin-right:auto">🧾 Billing – Deepu Hardware</h2>
+  <span id="cs" style="font-weight:600;font-size:14px"></span><button class="btn ghost sm" id="chPin">Change PIN</button><button class="btn alt sm" id="lock">Lock & exit</button><button class="btn red sm" id="sout">Sign out</button></div>
+ <div class="tabs"><button class="btn on" data-tab="dash">Dashboard</button><button class="btn" data-tab="new">New bill</button><button class="btn" data-tab="hist">Sales register</button><button class="btn" data-tab="khata">Customer Khata</button><button class="btn" data-tab="items">Inventory</button><button class="btn" data-tab="set">Settings</button></div>
+
+ <!-- New bill -->
+ <div id="tab-dash"><div class="kpi" id="kpi"></div><div class="panel"><b>Last 7 days: billed vs collected</b><svg id="chart" viewBox="0 0 350 140" style="width:100%;max-height:230px" role="img" aria-label="7-day sales chart"></svg><small>Navy = billed · Amber = collected</small></div><div class="panel"><b>Top Udhaar dues</b><div id="dues"></div></div><div class="panel"><b>Low stock</b><div id="lows"></div></div></div>
+ <div id="tab-new" hidden>
+  <div class="panel"><div class="f">
+   <div><label>Document</label><select id="dtp"><option value="INV">Tax Invoice / Cash Memo</option><option value="EST">Estimate / Quotation</option></select></div><div><label>Number</label><input id="inv" readonly></div>
+   <div><label>Date</label><input id="date" type="date"></div>
+   <div><label>Customer name</label><input id="cn" placeholder="Walk-in customer"></div>
+   <div><label>Phone</label><input id="cp" type="tel" inputmode="numeric" placeholder="10-digit mobile"></div>
+   <div style="grid-column:1/-1"><label>Address / GSTIN (optional)</label><input id="ca"></div><div id="prev" style="grid-column:1/-1;font-weight:800;color:var(--bad)"></div>
+  </div></div>
+  <div class="panel">
+   <label>Quick add (saved items)</label><div class="chips" id="quick"></div>
+   <div id="rows"></div>
+   <button class="btn alt sm" id="addRow">+ Add item</button>
+   <datalist id="il"></datalist>
+  </div>
+  <div class="panel f">
+   <div><label>Discount</label><div style="display:flex;gap:4px"><input id="disc" type="number" min="0" step="any" value="0"><select id="dt" style="width:70px"><option>₹</option><option>%</option></select></div></div>
+   <div><label>GST</label><select id="gst"><option value="0">0% (No GST)</option><option>5</option><option>12</option><option>18</option><option>28</option></select></div>
+   <div><label>Transport / Loading ₹</label><input id="tr" type="number" min="0" step="any" value="0"></div>
+   <div><label>Payment</label><select id="ps"><option value="Paid">Paid</option><option value="Unpaid">Unpaid (Udhaar)</option><option value="Partial">Partial Paid</option></select></div>
+   <div><label>Mode</label><select id="pm"><option>Cash</option><option>UPI</option><option>Bank Transfer</option></select></div><div id="paidBox" hidden><label>Amount received ₹</label><input id="pa" type="number" min="0" step="any" value="0"></div>
+   <div style="grid-column:1/-1"><label><input id="remember" type="checkbox" checked style="width:auto"> Remember items & prices for next time</label></div>
+  </div>
+  <div class="panel"><div class="sum" id="sum"></div>
+   <div class="bar" style="margin:12px 0 0;justify-content:flex-end"><button class="btn ghost" id="clear">Clear</button><button class="btn" id="save">Save & preview bill</button></div></div>
+ </div>
+
+ <!-- History -->
+ <div id="tab-hist" hidden>
+  <div class="panel"><div class="bar"><input id="hq" placeholder="Search name, phone or invoice no." style="flex:1;min-width:200px">
+   <button class="btn alt sm" id="exJ">Backup JSON</button><button class="btn alt sm" id="exC">Export CSV</button><button class="btn ghost sm" id="imp">Restore JSON</button><input type="file" id="impf" accept=".json" hidden></div>
+   <div class="bar"><select id="hs" style="width:auto"><option value="">All status</option><option>Paid</option><option>Partial</option><option>Unpaid</option><option>Estimate</option></select><input id="d1" type="date" style="width:auto" aria-label="From"><input id="d2" type="date" style="width:auto" aria-label="To"></div><p id="hsum" style="margin:0 0 8px;font-weight:600"></p><div class="tw"><table id="ht"></table></div></div>
+ </div>
+
+ <!-- Items -->
+ <div id="tab-khata" hidden><div class="panel"><div class="tw"><table id="kt"></table></div></div></div>
+ <div id="tab-set" hidden><div class="panel f"><div><label>Shop name</label><input id="sn"></div><div><label>Phone numbers</label><input id="sp"></div><div><label>GSTIN</label><input id="sg"></div><div><label>New PIN (blank = keep)</label><input id="spin" type="password" inputmode="numeric" maxlength="8"></div>
+ <div style="grid-column:1/-1"><label>Address</label><input id="sa"></div><div style="grid-column:1/-1"><label>Invoice terms</label><textarea id="st" rows="3"></textarea></div>
+ <div><label>UPI QR image (printed on invoice)</label><input id="qrf" type="file" accept="image/*"><img id="qrp" alt="UPI QR" style="max-width:120px;margin-top:6px"></div><div style="align-self:end"><button class="btn" id="ssave">Save settings</button></div></div></div>
+ <div id="tab-items" hidden><div class="panel"><div class="f">
+  <div><label>Item</label><input id="in"></div><div><label>Brand</label><input id="ic"></div>
+  <div><label>Unit</label><select id="iu"></select></div><div><label>Rate ₹</label><input id="ir" type="number" min="0" step="any"></div>
+  <div><label>Category</label><input id="ig"></div><div><label>SKU</label><input id="is"></div><div><label>Cost ₹</label><input id="ik" type="number" min="0" step="any"></div><div><label>Stock</label><input id="iq" type="number" min="0" step="any"></div><div><label>Low alert at</label><input id="il2" type="number" min="0" step="any" value="5"></div><div style="align-self:end"><button class="btn" id="iadd">Save item</button></div></div>
+  <div class="tw" style="margin-top:12px"><table id="it"></table></div></div></div>
+</div></main>
+
+<!-- Modals -->
+<div class="modal" id="loginM"><div class="box"><h3>Owner sign-in</h3>
+ <label for="lem">Email</label><input id="lem" type="email" autocomplete="username"><label for="lpw" style="margin-top:8px">Password</label><input id="lpw" type="password" autocomplete="current-password">
+ <p id="lerr" style="color:var(--bad);margin:6px 0" hidden></p>
+ <div class="bar" style="margin:10px 0 0"><button class="btn" id="lok">Sign in</button><button class="btn ghost" data-close>Cancel</button></div>
+ <small style="color:var(--mute)">Your bills sync to the cloud once you sign in.</small></div></div>
+<div class="modal" id="pinM"><div class="box"><h3>Owner PIN</h3>
+ <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" autocomplete="off">
+ <p id="pinErr" style="color:var(--bad);margin:6px 0" hidden>Wrong PIN. Try again.</p>
+ <div class="bar" style="margin:10px 0 0"><button class="btn" id="pinOk">Open billing</button><button class="btn ghost" data-close>Cancel</button></div>
+ <small style="color:var(--mute)">Default PIN: 1234 – change it after login.</small></div></div>
+<div class="modal" id="invM"><div class="box wide">
+ <div class="bar"><select id="fmt" style="width:auto"><option value="a4">A4 layout</option><option value="th">Thermal 3-inch</option></select>
+  <button class="btn" id="prt">🖨 Print / Save as PDF</button><button class="btn alt" id="wa">Share on WhatsApp</button><button class="btn ghost" data-close>Close</button></div>
+ <div id="invBody"></div></div></div>
+<div class="modal" id="khM"><div class="box wide"><div class="bar" id="khBar"></div><div id="khBody" class="tw"></div></div></div>
+<div id="printArea"></div><div id="toast"></div><style id="pg"></style>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,deleteDoc,onSnapshot,waitForPendingWrites} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAnalytics,isSupported} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+/* ====== Shop settings – edit here ====== */
+const SHOP0={name:'DEEPU HARDWARE & ELECTRONICS',addr:'New Durga Colony, Harphali, Chhapraula Road, Palwal, Haryana 121102',ph:'+91 7827803510, +91 9810195698',gstin:'',
+ terms:'Goods once sold will not be taken back or exchanged. Please check items at delivery. Subject to Palwal jurisdiction.'};
+const UNITS=['PCS','KG','Meter','Feet','Box','Litre','Bag','Roll'];
+const PRODUCTS=[
+ ['पम्प','Submersible Pump (सब्सिबल पम्प)','Kirloskar / Crompton'],['पम्प','Pump Starter & Control Panel','मोटर स्टार्टर'],
+ ['फिटिंग','PVC / CPVC Pipes & Fittings','Supreme / Astral'],['फिटिंग','Water Tank & Taps','टंकी, नल, वाल्व'],
+ ['वायर','Polycab House Wire','1 / 1.5 / 2.5 sq.mm'],['वायर','Submersible Cable','हैवी-ड्यूटी केबल'],['वायर','MCB, Switches & Boards','Havells / Anchor'],
+ ['पेन्ट','Asian Paints / Berger','इंटीरियर, एक्सटीरियर'],['पेन्ट','Wall Putty & Primer','वाटरप्रूफिंग'],
+ ['हार्डवेयर','Cement, Nails & Screws','सीमेंट, कील, पेंच'],['हार्डवेयर','Hand Tools & Drill Machine','औज़ार'],['हार्डवेयर','Locks, Hinges & Handles','ताले, कुंडे']];
+const TECH=[['प्लंबर','टंकी फिटिंग, लीकेज, CPVC/UPVC पाइपलाइन'],['इलेक्ट्रीशियन','वायरिंग, इनवर्टर, MCB बोर्ड, पंखा/लाइट'],['सब्सिबल मैकेनिक','पम्प इंस्टॉलेशन, स्टार्टर रिपेयर, बोरिंग'],['पेंटर','पेन्ट, पुट्टी, वाटरप्रूफिंग']];
+
+/* ====== Helpers ====== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+/* Save locally (offline cache) AND push to the cloud */
+const sv=(k,v)=>{let ok=true;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ok=false;toast('Local cache full – cloud copy is still saved')}cloud(k,v);return ok||!!user};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n2=v=>{v=parseFloat(v);return isFinite(v)?v:0};
+const inr=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{maximumFractionDigits:2});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',2500)}
+const wa=p=>'https://wa.me/'+p;
+const SHOP=Object.assign({},SHOP0,ld('dh_shop',{}));
+
+/* ====== Firebase: Auth + Firestore (real-time sync, offline-capable) ====== */
+const app=initializeApp({apiKey:"AIzaSyBbW93_sqcOWsV20pKGnzAoK_MDS8wswt4",authDomain:"deepu-hardware.firebaseapp.com",projectId:"deepu-hardware",storageBucket:"deepu-hardware.firebasestorage.app",messagingSenderId:"2349438211",appId:"1:2349438211:web:f0997fc1d70714aaef0536",measurementId:"G-0HRSFWRC4E"});
+isSupported().then(y=>y&&getAnalytics(app)).catch(()=>{});
+const auth=getAuth(app);let db;
+try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=getFirestore(app)}
+let user=null,unsubs=[],synced={},firstB=true;
+// data layout: shop/main/bills/{invoiceNo}, shop/main/meta/{items|shop|counters}
+const sj=o=>JSON.stringify(o,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a<b?-1:1)):v);
+const clean=o=>JSON.parse(JSON.stringify(o));
+const mirror=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const cs=(t,bad)=>{const e=$('#cs');if(e){e.textContent=t;e.style.color=bad?'var(--bad)':'var(--ok)'}};
+function cerr(e){cs('⚠ Sync error',1);toast(e.code=='permission-denied'?'Cloud denied – check Firestore rules & owner email':'Cloud error: '+(e.code||e.message))}
+function pushBills(list){const cur={};list.forEach(b=>cur[b.no]=sj(b));
+ Object.keys(cur).forEach(n=>{if(synced[n]!==cur[n]){synced[n]=cur[n];setDoc(doc(db,'shop/main/bills',n),clean(JSON.parse(cur[n]))).catch(cerr)}});
+ Object.keys(synced).forEach(n=>{if(!(n in cur)){delete synced[n];deleteDoc(doc(db,'shop/main/bills',n)).catch(cerr)}})}
+function cloud(k,v){if(!user)return;
+ if(k=='dh_bills')pushBills(v);
+ else if(k=='dh_items')setDoc(doc(db,'shop/main/meta/items'),{list:clean(v)}).catch(cerr);
+ else if(k=='dh_shop')setDoc(doc(db,'shop/main/meta/shop'),clean(v)).catch(cerr);
+ else if(k=='dh_seq'||k=='dh_eseq')setDoc(doc(db,'shop/main/meta/counters'),{seq,eseq}).catch(cerr)}
+function refresh(){drawItemsUI();if(ready){$('#inv').value=nextNo();const t=$('[data-tab].on');t&&tab(t.dataset.tab)}}
+function meta(name,apply,pushLocal){return onSnapshot(doc(db,'shop/main/meta/'+name),d=>{
+ if(d.exists())apply(d.data());else if(!d.metadata.fromCache)pushLocal();
+ cs('☁ Synced');refresh()},cerr)}
+function startSync(){stopSync();firstB=true;
+ unsubs.push(onSnapshot(collection(db,'shop/main/bills'),snap=>{
+  const cb=snap.docs.map(d=>d.data()),fc=snap.metadata.fromCache;
+  if(firstB&&fc&&!cb.length)return; // empty cache: wait for the server
+  synced={};cb.forEach(b=>synced[b.no]=sj(b));
+  if(firstB&&!fc){firstB=false;const have=new Set(cb.map(b=>b.no)),extra=bills.filter(b=>!have.has(b.no));bills=[...cb,...extra];if(extra.length)pushBills(bills)} // first login: merge old local bills up
+  else bills=cb;
+  bills.sort((a,b)=>b.ts-a.ts);mirror('dh_bills',bills);cs('☁ Synced');refresh()},cerr));
+ unsubs.push(meta('items',d=>{items=d.list||[];mirror('dh_items',items)},()=>cloud('dh_items',items)));
+ unsubs.push(meta('shop',d=>{Object.assign(SHOP,d);mirror('dh_shop',SHOP)},()=>cloud('dh_shop',SHOP)));
+ unsubs.push(meta('counters',d=>{const up=seq>(d.seq||0)||eseq>(d.eseq||0);seq=Math.max(seq,d.seq||0);eseq=Math.max(eseq,d.eseq||0);mirror('dh_seq',seq);mirror('dh_eseq',eseq);if(up)cloud('dh_seq')},()=>cloud('dh_seq')))}
+function stopSync(){unsubs.forEach(f=>f());unsubs=[]}
+onAuthStateChanged(auth,u=>{user=u;if(u){cs('☁ Connecting…');startSync()}else{stopSync();cs('☁ Signed out',1);if(document.body.classList.contains('bill-mode'))goStore()}});
+
+/* ====== Storefront ====== */
+const cats=['सभी',...new Set(PRODUCTS.map(p=>p[0]))];let cat='सभी';
+function drawProducts(){
+ $('#chips').innerHTML=cats.map(c=>`<button class="chip${c==cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+ const q=$('#q').value.trim().toLowerCase();
+ const l=PRODUCTS.filter(p=>(cat=='सभी'||p[0]==cat)&&(p.join(' ').toLowerCase().includes(q)));
+ $('#pgrid').innerHTML=l.map(p=>`<div class="card"><h3>${esc(p[1])}</h3><small>${esc(p[2])}</small><br><a class="btn sm" target="_blank" rel="noopener" href="${wa('917827803510?text='+encodeURIComponent('Hello Deepu Hardware! Rate for: '+p[1]))}">रेट पूछें</a></div>`).join('');
+ $('#pnone').hidden=l.length>0;
+}
+$('#chips').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;drawProducts()}};$('#q').oninput=drawProducts;drawProducts();
+$('#tgrid').innerHTML=TECH.map(t=>`<div class="card"><h3>${t[0]}</h3><small>${t[1]}</small><br><a class="btn sm" target="_blank" rel="noopener" href="${wa('917827803510?text='+encodeURIComponent('Hello! मुझे '+t[0]+' चाहिए।'))}">बुक करें</a></div>`).join('');
+(function(){const h=new Date().getHours();$('#openNow').innerHTML=h>=9&&h<21?'🟢 अभी खुला है':'🔴 अभी बंद (9 AM पर खुलेगा)'})();
+
+/* ====== PIN gate (client-side deterrent only – see note in reply) ====== */
+const unlocked=()=>{try{return sessionStorage.getItem('dh_ok')=='1'}catch(e){return false}};
+function openBilling(){document.body.classList.add('bill-mode');scrollTo(0,0);initBill()}
+function goStore(h){document.body.classList.remove('bill-mode');if(h&&h!='#top'){setTimeout(()=>{const t=$(h);t&&t.scrollIntoView()},30)}}
+function gate(){if(unlocked())openBilling();else{$('#pin').value='';$('#pinErr').hidden=true;$('#pinM').classList.add('on');$('#pin').focus()}}
+$('#billBtn').onclick=()=>{if(user)gate();else{$('#lerr').hidden=true;$('#loginM').classList.add('on');$('#lem').focus()}};
+function tryPin(){if($('#pin').value===String(ld('dh_pin','1234'))){try{sessionStorage.setItem('dh_ok','1')}catch(e){}$('#pinM').classList.remove('on');openBilling()}else{$('#pinErr').hidden=false;$('#pin').select()}}
+$('#pinOk').onclick=tryPin;$('#pin').onkeydown=e=>{if(e.key=='Enter')tryPin()};
+$('#lock').onclick=()=>{try{sessionStorage.removeItem('dh_ok')}catch(e){}goStore()};
+$('#chPin').onclick=()=>{const p=prompt('New PIN (4-8 digits):');if(p===null)return;if(!/^\d{4,8}$/.test(p))return toast('PIN must be 4-8 digits');sv('dh_pin',p);toast('PIN changed')};
+$$('[data-home]').forEach(a=>a.addEventListener('click',()=>{if(document.body.classList.contains('bill-mode'))goStore(a.getAttribute('href'))}));
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
+
+/* ====== Data ====== */
+let items=ld('dh_items',[
+['Kirloskar Submersible Pump 1HP','Pumps','Kirloskar','KP-101','PCS',14500,12800,6,2],['Crompton Submersible Pump 1.5HP','Pumps','Crompton','CP-151','PCS',19800,17500,4,2],
+['CPVC Pipe 1 inch','Pipes & Fittings','Astral','AS-CP1','Meter',145,118,300,50],['PVC Pipe 1 inch','Pipes & Fittings','Supreme','SU-PV1','Meter',85,68,400,50],
+['House Wire 1.5 sqmm','Wires & Cables','Polycab','PC-W15','Roll',1750,1520,25,5],['House Wire 2.5 sqmm','Wires & Cables','Polycab','PC-W25','Roll',2750,2400,20,5],
+['MCB 32A','Switches & MCBs','Havells','HV-M32','PCS',420,330,30,8],['Modular Switch 6A','Switches & MCBs','Anchor','AN-S6','PCS',35,24,120,20],
+['Tractor Emulsion 20L','Paints & Putty','Asian Paints','AP-TE20','PCS',4200,3650,10,3],['Wall Putty 20kg','Paints & Putty','Berger','BG-WP20','Bag',900,760,40,10],
+['Cement 50kg','Hardware & Tools','UltraTech','UT-C50','Bag',420,385,150,30],['Wood Screws (assorted)','Hardware & Tools','','FS-WS','Box',180,120,60,10],
+['Nails 2 inch','Hardware & Tools','','FS-N2','KG',90,68,80,15],['Door Lock 6 lever','Hardware & Tools','Godrej','GD-L6','PCS',650,480,15,4]
+].map(a=>({n:a[0],g:a[1],c:a[2],s:a[3],u:a[4],r:a[5],k:a[6],stock:a[7],low:a[8]})));
+let bills=ld('dh_bills',[]);let seq=ld('dh_seq',1001),eseq=ld('dh_eseq',101);
+bills.forEach(b=>{if(!b.pays)b.pays=b.paid>0?[{d:b.date,a:b.paid}]:[];if(!b.doc)b.doc='INV'});
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const fdate=d=>d.split('-').reverse().join('/');
+
+/* ====== Tabs ====== */
+function tab(n){$$('[data-tab]').forEach(x=>x.classList.toggle('on',x.dataset.tab==n));['dash','new','hist','khata','items','set'].forEach(t=>$('#tab-'+t).hidden=t!=n);({dash:drawDash,hist:drawHist,khata:drawKhata,items:drawItems,set:drawSet}[n]||(()=>{}))()}
+$$('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('#iu').innerHTML=UNITS.map(u=>`<option>${u}</option>`).join('');
+
+/* ====== New bill form ====== */
+function drawItemsUI(){$('#il').innerHTML=items.map(i=>`<option value="${esc(i.n)}" label="${esc((i.c||'')+' · Stock '+(i.stock??'-')+' · ₹'+i.r)}">`).join('');
+ $('#quick').innerHTML=items.slice(0,14).map((i,k)=>`<button class="chip" data-k="${k}">${esc(i.n)} · ₹${i.r}</button>`).join('')||'<small>No saved items yet</small>'}
+function addRow(d={}){const r=document.createElement('div');r.className='row';
+ r.innerHTML=`<input class="n" list="il" placeholder="Item name" aria-label="Item" value="${esc(d.n)}"><input class="c" placeholder="Brand" aria-label="Brand" value="${esc(d.c)}">
+ <input class="q" type="number" min="0" step="any" inputmode="decimal" aria-label="Qty" value="${d.q??1}"><select class="u" aria-label="Unit">${UNITS.map(u=>`<option${u==d.u?' selected':''}>${u}</option>`).join('')}</select>
+ <input class="r" type="number" min="0" step="any" inputmode="decimal" placeholder="Rate ₹" aria-label="Rate" value="${d.r??''}"><b class="a">₹0</b><button type="button" class="btn red sm x" aria-label="Remove">✕</button>`;
+ $('#rows').append(r);calc();return r}
+$('#addRow').onclick=()=>addRow().querySelector('.n').focus();
+$('#quick').onclick=e=>{const k=e.target.dataset.k;if(k==null)return;const i=items[k],last=$('#rows').lastElementChild;
+ if(last&&!last.querySelector('.n').value.trim())last.remove();addRow(i)};
+$('#rows').addEventListener('click',e=>{if(e.target.classList.contains('x')){e.target.closest('.row').remove();if(!$('#rows').children.length)addRow();calc()}});
+$('#rows').addEventListener('change',e=>{if(!e.target.classList.contains('n'))return; // price memory
+ const m=items.find(i=>i.n.toLowerCase()==e.target.value.trim().toLowerCase()),r=e.target.closest('.row');
+ if(m){r.querySelector('.c').value=m.c||'';r.querySelector('.u').value=m.u;r.querySelector('.r').value=m.r;calc()}});
+['#disc','#dt','#gst','#tr','#ps','#pa'].forEach(s=>$(s).addEventListener('input',calc));$('#rows').addEventListener('input',calc);
+
+/* Collect form + calculate everything */
+function calc(){
+ const its=$$('#rows .row').map(r=>{const q=Math.max(0,n2(r.querySelector('.q').value)),rt=Math.max(0,n2(r.querySelector('.r').value)),a=Math.round(q*rt*100)/100;
+  r.querySelector('.a').textContent=inr(a);return{n:r.querySelector('.n').value.trim(),c:r.querySelector('.c').value.trim(),q,u:r.querySelector('.u').value,r:rt,a}});
+ const sub=its.reduce((s,i)=>s+i.a,0),dv=Math.max(0,n2($('#disc').value));
+ let disc=$('#dt').value=='%'?sub*Math.min(dv,100)/100:Math.min(dv,sub);disc=Math.round(disc*100)/100;
+ const tr=Math.max(0,n2($('#tr').value)),taxable=sub-disc+tr,gr=n2($('#gst').value),gst=Math.round(taxable*gr)/100;
+ const raw=taxable+gst,grand=Math.round(raw),ro=Math.round((grand-raw)*100)/100,ps=$('#ps').value;
+ let paid=ps=='Paid'?grand:ps=='Unpaid'?0:Math.min(Math.max(0,n2($('#pa').value)),grand);
+ $('#paidBox').hidden=ps!='Partial';
+ const b={items:its,sub,disc,discIn:dv,discT:$('#dt').value,tr,gr,cgst:gst/2,sgst:gst/2,ro,grand,paid,due:grand-paid};
+ $('#sum').innerHTML=`<div><span>Subtotal</span><span>${inr(sub)}</span></div>${disc?`<div><span>Discount</span><span>− ${inr(disc)}</span></div>`:''}${tr?`<div><span>Transport/Loading</span><span>${inr(tr)}</span></div>`:''}
+ ${gr?`<div><span>CGST ${gr/2}%</span><span>${inr(gst/2)}</span></div><div><span>SGST ${gr/2}%</span><span>${inr(gst/2)}</span></div>`:''}<div><span>Round-off</span><span>${ro>=0?'+':'−'} ${inr(Math.abs(ro))}</span></div>
+ <div class="g"><span>Grand Total</span><span>${inr(grand)}</span></div>${b.due>0?`<div style="color:var(--bad);font-weight:800"><span>Balance Due</span><span>${inr(b.due)}</span></div>`:''}`;
+ return b}
+
+function resetForm(){$('#dtp').value='INV';$('#inv').value=nextNo();$('#prev').textContent='';$('#date').value=today();['#cn','#cp','#ca'].forEach(s=>$(s).value='');$('#disc').value=0;$('#dt').value='₹';$('#gst').value='0';$('#tr').value=0;$('#ps').value='Paid';$('#pa').value=0;$('#rows').innerHTML='';addRow()}
+$('#clear').onclick=()=>{if(confirm('Clear this bill?'))resetForm()};
+
+const nextNo=()=>$('#dtp').value=='EST'?'EST-'+eseq:'DH-'+seq;$('#dtp').onchange=()=>$('#inv').value=nextNo();
+const fi=n=>items.find(x=>x.n.toLowerCase()==String(n).toLowerCase());
+function adj(b,s){if(b.doc=='EST')return;b.items.forEach(i=>{const m=fi(i.n);if(m&&m.stock!=null)m.stock=Math.round((m.stock-s*i.q)*1000)/1000})} // s=1 deduct, -1 restore
+/* Returning customer auto-fill + previous Udhaar */
+function custInfo(){const p=$('#cp').value.replace(/\D/g,''),n=$('#cn').value.trim().toLowerCase();
+ const m=bills.filter(b=>b.doc!='EST'&&((p.length>=10&&b.cp==p)||(!p&&n&&b.cn.toLowerCase()==n)));
+ if(m.length){if(!$('#cn').value.trim())$('#cn').value=m[0].cn;if(!$('#ca').value)$('#ca').value=m[0].ca;if(!$('#cp').value&&m[0].cp)$('#cp').value=m[0].cp}
+ const due=m.reduce((s,b)=>s+b.due,0);$('#prev').textContent=due>0?'Previous Udhaar balance: '+inr(due):''}
+$('#cp').oninput=custInfo;$('#cn').onchange=custInfo;
+$('#save').onclick=()=>{
+ const b=calc(),est=$('#dtp').value=='EST';b.items=b.items.filter(i=>i.n||i.a);
+ if(!b.items.length)return toast('Add at least one item');
+ if(b.items.some(i=>!i.n))return toast('Every item needs a name');
+ if(b.items.some(i=>i.q<=0))return toast('Quantity must be more than 0');
+ const ph=$('#cp').value.replace(/\D/g,'');if($('#cp').value&&ph.length<10)return toast('Enter a valid 10-digit phone');
+ if(b.grand<=0)return toast('Bill total is zero – check rates');
+ if(!est&&b.due>0&&!$('#cn').value.trim())return toast('Enter customer name for Udhaar/Partial bills');
+ if(!est){const lo=b.items.filter(i=>{const m=fi(i.n);return m&&m.stock!=null&&m.stock<i.q});if(lo.length&&!confirm('Low stock: '+lo.map(i=>i.n).join(', ')+'. Save anyway?'))return}
+ Object.assign(b,{doc:est?'EST':'INV',no:nextNo(),date:$('#date').value||today(),cn:$('#cn').value.trim()||'Walk-in Customer',cp:ph,ca:$('#ca').value.trim(),pm:$('#pm').value,ts:Date.now()});
+ if(est){b.paid=0;b.due=0}
+ b.pays=b.paid>0?[{d:b.date,a:b.paid}]:[];
+ if($('#remember').checked)b.items.forEach(i=>{const m=fi(i.n);m?Object.assign(m,{c:i.c,u:i.u,r:i.r}):items.push({n:i.n,c:i.c,u:i.u,r:i.r})});
+ adj(b,1);bills.unshift(b);est?eseq++:seq++;
+ if(sv('dh_bills',bills)&&sv('dh_seq',seq)&&sv('dh_eseq',eseq)&&sv('dh_items',items)){toast(b.no+' saved');showInv(b);resetForm();drawItemsUI()}else{adj(b,-1);bills.shift();est?eseq--:seq--}
+};
+
+/* ====== Invoice render / print / share ====== */
+const status=b=>b.doc=='EST'?'Estimate':b.due<=0?'Paid':b.paid<=0?'Unpaid':'Partial';
+function words(n){const a='One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen'.split(' '),t='_ _ Twenty Thirty Forty Fifty Sixty Seventy Eighty Ninety'.split(' ');
+ const w=x=>x<20?(a[x-1]||''):x<100?t[x/10|0]+(x%10?' '+a[x%10-1]:''):a[(x/100|0)-1]+' Hundred'+(x%100?' '+w(x%100):'');
+ let s='';[[1e7,'Crore',0],[1e5,'Lakh',100],[1e3,'Thousand',100]].forEach(([d,nm,m])=>{const v=m?Math.floor(n/d)%m:Math.floor(n/d);if(v)s+=w(v)+' '+nm+' '});if(n%1000)s+=w(n%1000);
+ return 'Rupees '+(s.trim()||'Zero')+' Only'} // Indian numbering
+function invHTML(b,f){const th=f=='th';
+ return `<div class="inv ${f}"><h2>${esc(SHOP.name)}</h2><div class="c">${esc(SHOP.addr)}<br>Ph: ${esc(SHOP.ph)}${SHOP.gstin?'<br>GSTIN: '+esc(SHOP.gstin):''}</div>
+ <div class="c" style="font-weight:800;margin:6px 0">${b.doc=='EST'?'ESTIMATE / QUOTATION':b.gr?'TAX INVOICE':'INVOICE / CASH MEMO'}</div>
+ <div class="m"><span><b>Inv:</b> ${b.no}</span><span><b>Date:</b> ${fdate(b.date)}</span></div>
+ <div><b>Customer:</b> ${esc(b.cn)}${b.cp?' · '+esc(b.cp):''}${b.ca?'<br>'+esc(b.ca):''}</div>
+ <table style="margin:8px 0"><tr><th>#</th><th>Item</th><th>Qty</th><th>Rate</th><th style="text-align:right">Amt</th></tr>
+ ${b.items.map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.n)}${i.c?' <small>('+esc(i.c)+')</small>':''}</td><td>${i.q} ${i.u}</td><td>${i.r}</td><td style="text-align:right">${i.a.toFixed(2)}</td></tr>`).join('')}</table>
+ <div class="tot"><div><span>Subtotal</span><span>${b.sub.toFixed(2)}</span></div>${b.disc?`<div><span>Discount</span><span>-${b.disc.toFixed(2)}</span></div>`:''}${b.tr?`<div><span>Transport</span><span>${b.tr.toFixed(2)}</span></div>`:''}
+ ${b.gr?`<div><span>CGST ${b.gr/2}%</span><span>${b.cgst.toFixed(2)}</span></div><div><span>SGST ${b.gr/2}%</span><span>${b.sgst.toFixed(2)}</span></div>`:''}<div><span>Round-off</span><span>${b.ro.toFixed(2)}</span></div>
+ <div class="gt"><span>GRAND TOTAL</span><span>₹${b.grand.toFixed(2)}</span></div><div><span>Paid${b.pm&&b.paid>0?' ('+esc(b.pm)+')':''}</span><span>₹${b.paid.toFixed(2)}</span></div>${b.due>0?`<div style="font-weight:800"><span>BALANCE DUE</span><span>₹${b.due.toFixed(2)}</span></div>`:''}
+ <div class="c" style="margin-top:4px;font-weight:800">[ ${status(b).toUpperCase()} ]</div></div>
+ <div style="margin-top:6px"><b>In words:</b> ${words(b.grand)}</div>${SHOP.qr?`<div class="c" style="margin-top:6px"><img src="${SHOP.qr}" style="width:${th?90:100}px" alt="UPI QR"><br>Scan to pay (UPI)</div>`:''}${th?'':`<div style="text-align:right;margin-top:34px">For ${esc(SHOP.name)}<br><br>Authorized Signatory</div>`}<div class="terms"><b>Terms:</b> ${esc(SHOP.terms)}<div class="c" style="margin-top:6px">Thank you! धन्यवाद, फिर पधारें 🙏</div></div></div>`}
+let cur=null;
+function showInv(b){cur=b;$('#invBody').innerHTML=invHTML(b,$('#fmt').value);$('#invM').classList.add('on')}
+$('#fmt').onchange=()=>cur&&($('#invBody').innerHTML=invHTML(cur,$('#fmt').value));
+$('#prt').onclick=()=>{if(!cur)return;const f=$('#fmt').value;
+ $('#pg').textContent=f=='th'?'@page{size:80mm auto;margin:3mm}':'@page{size:A4;margin:10mm}';
+ $('#printArea').innerHTML=invHTML(cur,f);window.print()};
+$('#wa').onclick=()=>{if(!cur)return;const b=cur;
+ const t=`*${SHOP.name}*\n${SHOP.addr}\n📞 ${SHOP.ph}\n\n*Invoice:* ${b.no}\n*Date:* ${fdate(b.date)}\n*Customer:* ${b.cn}\n\n`+
+ b.items.map((i,k)=>`${k+1}. ${i.n} – ${i.q} ${i.u} × ₹${i.r} = ₹${i.a.toFixed(2)}`).join('\n')+
+ `\n\nSubtotal: ₹${b.sub.toFixed(2)}`+(b.disc?`\nDiscount: -₹${b.disc.toFixed(2)}`:'')+(b.tr?`\nTransport: ₹${b.tr.toFixed(2)}`:'')+(b.gr?`\nCGST+SGST (${b.gr}%): ₹${(b.cgst+b.sgst).toFixed(2)}`:'')+
+ `\n*Grand Total: ₹${b.grand.toFixed(2)}*\nPaid: ₹${b.paid.toFixed(2)}`+(b.due>0?`\n*Balance Due: ₹${b.due.toFixed(2)}*`:'')+`\nStatus: ${status(b)}\n\nधन्यवाद! 🙏 Thank you for shopping at Deepu Hardware.`;
+ const p=b.cp?(b.cp.length==10?'91'+b.cp:b.cp):'';window.open(wa(p+'?text='+encodeURIComponent(t)),'_blank')};
+
+/* ====== History & Khata ====== */
+function drawHist(){const q=$('#hq').value.trim().toLowerCase();
+ const hs=$('#hs').value,d1=$('#d1').value,d2=$('#d2').value;const l=bills.filter(b=>(!q||(b.cn+' '+b.cp+' '+b.no).toLowerCase().includes(q))&&(!hs||status(b)==hs)&&(!d1||b.date>=d1)&&(!d2||b.date<=d2));
+ $('#hsum').textContent=`${l.length} bills · Sales ${inr(l.reduce((s,b)=>s+(b.doc=='EST'?0:b.grand),0))} · Udhaar pending ${inr(l.reduce((s,b)=>s+b.due,0))}`;
+ $('#ht').innerHTML=l.length?`<tr><th>Inv</th><th>Date</th><th>Customer</th><th>Total</th><th>Due</th><th>Status</th><th>Actions</th></tr>`+l.map(b=>`<tr><td>${b.no}</td><td>${fdate(b.date)}</td><td>${esc(b.cn)}<br><small>${esc(b.cp)}</small></td><td>${inr(b.grand)}</td><td>${inr(b.due)}</td><td><span class="tag ${status(b)}">${status(b)}</span></td>
+ <td><button class="btn sm" data-a="v" data-n="${b.no}">View/Print</button> ${b.doc=='EST'?`<button class="btn alt sm" data-a="c" data-n="${b.no}">To Invoice</button>`:b.due>0?`<button class="btn alt sm" data-a="p" data-n="${b.no}">Receive ₹</button>`:''} <button class="btn red sm" data-a="d" data-n="${b.no}">Del</button></td></tr>`).join(''):'<tr><td>No bills found. Create your first bill in the "New bill" tab.</td></tr>'}
+['#hq','#hs','#d1','#d2'].forEach(x=>$(x).oninput=drawHist);
+$('#ht').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const b=bills.find(x=>x.no==e.target.dataset.n);if(!b)return;
+ if(a=='v')showInv(b);
+ if(a=='p'){const v=prompt(`Balance due ${inr(b.due)}.\nAmount received (leave full to mark Paid):`,b.due);if(v===null)return;const x=n2(v);if(x<=0)return toast('Enter an amount above 0');const y=Math.min(x,b.due);b.paid+=y;b.due=b.grand-b.paid;b.pays.push({d:today(),a:y});sv('dh_bills',bills);drawHist();toast('Payment recorded')}
+ if(a=='d'&&confirm('Delete bill '+b.no+'? This cannot be undone.')){adj(b,-1);sv('dh_items',items);bills=bills.filter(x=>x!=b);sv('dh_bills',bills);drawHist();toast('Deleted, stock restored')}
+ if(a=='c'){const full=confirm('Convert to invoice. OK = fully paid, Cancel = Udhaar.');b.doc='INV';b.no='DH-'+seq++;b.date=today();b.paid=full?b.grand:0;b.due=b.grand-b.paid;b.pays=full?[{d:b.date,a:b.grand}]:[];adj(b,1);sv('dh_seq',seq);sv('dh_items',items);sv('dh_bills',bills);drawHist();toast('Converted to '+b.no)}};
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;document.body.append(a);a.click();a.remove()}
+$('#exJ').onclick=()=>dl(`deepu-hardware-backup-${today()}.json`,JSON.stringify({bills,items,seq,eseq,shop:SHOP}),'application/json');
+$('#exC').onclick=()=>{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+ dl(`deepu-hardware-sales-${today()}.csv`,'\ufeff'+['Invoice,Date,Customer,Phone,Items,Subtotal,Discount,GST,Total,Paid,Due,Status',...bills.map(b=>[b.no,b.date,q(b.cn),q(b.cp),q(b.items.map(i=>i.n+' x'+i.q+i.u).join('; ')),b.sub,b.disc,b.cgst+b.sgst,b.grand,b.paid,b.due,status(b)].join(','))].join('\n'),'text/csv')};
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.bills))throw 0;
+ const have=new Set(bills.map(b=>b.no));d.bills.forEach(b=>{if(!have.has(b.no)){b.pays=b.pays||(b.paid>0?[{d:b.date,a:b.paid}]:[]);b.doc=b.doc||'INV';bills.push(b)}});bills.sort((a,b)=>b.ts-a.ts);
+ if(Array.isArray(d.items))d.items.forEach(i=>{if(!items.some(x=>x.n.toLowerCase()==i.n.toLowerCase()))items.push(i)});
+ seq=Math.max(seq,n2(d.seq),...bills.map(b=>n2(b.no.replace(/\D/g,''))+1));sv('dh_bills',bills);sv('dh_items',items);sv('dh_seq',seq);drawHist();drawItemsUI();$('#inv').value='DH-'+seq;toast('Backup restored')}catch(x){toast('Invalid backup file')}};r.readAsText(f);e.target.value=''};
+
+/* ====== Saved items manager ====== */
+function drawItems(){$('#it').innerHTML='<tr><th>Item</th><th>Brand</th><th>Cost</th><th>Rate</th><th>Margin</th><th>Stock</th><th></th></tr>'+items.map((i,k)=>{const lo=i.stock!=null&&i.stock<=n2(i.low);return`<tr><td>${esc(i.n)}<br><small>${esc(i.g)} ${esc(i.s)}</small></td><td>${esc(i.c)}</td><td>${i.k!=null?inr(i.k):'-'}</td><td>${inr(i.r)}</td><td>${i.k&&i.r?Math.round((i.r-i.k)/i.r*100)+'%':'-'}</td><td class="${lo?'low':''}">${i.stock!=null?i.stock+' '+i.u:'-'}</td><td><button class="btn alt sm" data-e="${k}">Edit</button> <button class="btn red sm" data-k="${k}">Delete</button></td></tr>`}).join('')}
+$('#iadd').onclick=()=>{const n=$('#in').value.trim();if(!n)return toast('Enter item name');
+ const o={n,c:$('#ic').value.trim(),g:$('#ig').value.trim(),s:$('#is').value.trim(),u:$('#iu').value,r:Math.max(0,n2($('#ir').value)),k:$('#ik').value===''?null:Math.max(0,n2($('#ik').value)),stock:$('#iq').value===''?null:Math.max(0,n2($('#iq').value)),low:Math.max(0,n2($('#il2').value))};
+ const m=fi(n);m?Object.assign(m,o):items.push(o);sv('dh_items',items);['#in','#ic','#ig','#is','#ir','#ik','#iq'].forEach(x=>$(x).value='');drawItems();drawItemsUI();toast('Item saved')};
+$('#it').onclick=e=>{const d=e.target.dataset;if(d.e!=null){const i=items[d.e];$('#in').value=i.n;$('#ic').value=i.c||'';$('#ig').value=i.g||'';$('#is').value=i.s||'';$('#iu').value=i.u;$('#ir').value=i.r;$('#ik').value=i.k??'';$('#iq').value=i.stock??'';$('#il2').value=i.low??5;scrollTo(0,0)}
+ if(d.k!=null&&confirm('Delete this item?')){items.splice(d.k,1);sv('dh_items',items);drawItems();drawItemsUI()}};
+
+/* ====== Customers, Dashboard, Khata ====== */
+const sumBy=(l,f)=>l.reduce((s,b)=>s+f(b),0),invs=()=>bills.filter(b=>b.doc!='EST');
+function custs(){const m={};invs().forEach(b=>{const k=b.cp||b.cn.toLowerCase(),c=m[k]||(m[k]={k,n:b.cn,p:b.cp,due:0,bills:[]});c.due+=b.due;c.bills.push(b)});return Object.values(m)}
+function remind(c){if(!c.p)return toast('No phone saved for this customer');const d=c.due.toFixed(2);
+ const t=`नमस्ते ${c.n} जी, ${SHOP.name} में आपका ₹${d} बकाया है। कृपया जल्द भुगतान करें। धन्यवाद 🙏\nDear ${c.n}, your pending balance at ${SHOP.name} is ₹${d}. Please pay at your earliest. Thank you.`;
+ window.open(wa((c.p.length==10?'91'+c.p:c.p)+'?text='+encodeURIComponent(t)),'_blank')}
+function drawDash(){const t=today(),I=invs(),days=[];
+ for(let i=6;i>=0;i--)days.push(new Date(Date.now()-new Date().getTimezoneOffset()*6e4-i*864e5).toISOString().slice(0,10));
+ const rev=days.map(d=>sumBy(I.filter(b=>b.date==d),b=>b.grand)),col=days.map(d=>sumBy(I,b=>sumBy(b.pays.filter(p=>p.d==d),p=>p.a)));
+ const low=items.filter(i=>i.stock!=null&&i.stock<=n2(i.low));
+ const K=[['Today sales',inr(rev[6])],['This month',inr(sumBy(I.filter(b=>b.date.slice(0,7)==t.slice(0,7)),b=>b.grand))],['Pending Udhaar',inr(sumBy(I,b=>b.due))],['Bills generated',I.length],['Low-stock items',low.length]];
+ $('#kpi').innerHTML=K.map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('');
+ const mx=Math.max(1,...rev,...col);
+ $('#chart').innerHTML=days.map((d,i)=>{const x=i*50+8,h1=rev[i]/mx*100,h2=col[i]/mx*100;return`<rect x="${x}" y="${115-h1}" width="16" height="${h1}" fill="#0b2545"><title>Billed ${inr(rev[i])}</title></rect><rect x="${x+18}" y="${115-h2}" width="16" height="${h2}" fill="#f5a300"><title>Collected ${inr(col[i])}</title></rect><text x="${x+17}" y="130" font-size="9" text-anchor="middle" fill="#5b6676">${d.slice(8)}/${d.slice(5,7)}</text>`}).join('')+'<line x1="0" x2="350" y1="115" y2="115" stroke="#999"/>';
+ const cs=custs().filter(c=>c.due>0).sort((a,b)=>b.due-a.due).slice(0,5);
+ $('#dues').innerHTML=cs.map(c=>`<p>${esc(c.n)} <b class="low">${inr(c.due)}</b> <button class="btn sm" data-r="${esc(c.k)}">WhatsApp reminder</button></p>`).join('')||'<small>No pending Udhaar</small>';
+ $('#lows').innerHTML=low.map(i=>`<p>${esc(i.n)}: <span class="low">${i.stock} ${esc(i.u)}</span> left</p>`).join('')||'<small>All stock levels OK</small>'}
+$('#dues').onclick=e=>{const c=custs().find(x=>x.k==e.target.dataset.r);if(c)remind(c)};
+function drawKhata(){const l=custs().filter(c=>c.due>0).sort((a,b)=>b.due-a.due);
+ $('#kt').innerHTML=l.length?'<tr><th>Customer</th><th>Phone</th><th>Bills</th><th>Due</th><th></th></tr>'+l.map(c=>`<tr><td>${esc(c.n)}</td><td>${esc(c.p)}</td><td>${c.bills.length}</td><td class="low">${inr(c.due)}</td><td><button class="btn sm" data-l="${esc(c.k)}">Ledger</button></td></tr>`).join(''):'<tr><td>No pending Udhaar.</td></tr>'}
+$('#kt').onclick=e=>e.target.dataset.l&&ledger(e.target.dataset.l);
+function ledger(k){const c=custs().find(x=>x.k==k);if(!c)return;const ev=[];
+ c.bills.forEach(b=>{ev.push({d:b.date,t:'Bill '+b.no,dr:b.grand,cr:0});b.pays.forEach(p=>ev.push({d:p.d,t:'Payment received',dr:0,cr:p.a}))});
+ ev.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:b.dr-a.dr);let bal=0;
+ $('#khBar').innerHTML=`<h3 style="margin:0;margin-right:auto">${esc(c.n)} ${esc(c.p)} · Due ${inr(c.due)}</h3><button class="btn sm" id="khPay">Record payment</button><button class="btn alt sm" id="khRem">WhatsApp reminder</button><button class="btn ghost sm" id="khX">Close</button>`;
+ $('#khX').onclick=()=>$('#khM').classList.remove('on');
+ $('#khBody').innerHTML='<table><tr><th>Date</th><th>Entry</th><th>Bill ₹</th><th>Paid ₹</th><th>Balance</th></tr>'+ev.map(x=>{bal+=x.dr-x.cr;return`<tr><td>${fdate(x.d)}</td><td>${esc(x.t)}</td><td>${x.dr?x.dr.toFixed(2):''}</td><td>${x.cr?x.cr.toFixed(2):''}</td><td>${bal.toFixed(2)}</td></tr>`}).join('')+'</table>';
+ $('#khRem').onclick=()=>remind(c);
+ $('#khPay').onclick=()=>{const v=n2(prompt('Amount received ₹ (due '+c.due.toFixed(2)+'):',c.due));if(v<=0)return;let r=Math.min(v,c.due);
+  c.bills.filter(b=>b.due>0).sort((a,b)=>a.ts-b.ts).forEach(b=>{const y=Math.min(b.due,r);if(y>0){b.paid+=y;b.due=Math.round((b.grand-b.paid)*100)/100;b.pays.push({d:today(),a:y});r-=y}});
+  sv('dh_bills',bills);toast('Payment recorded');drawKhata();ledger(k)};
+ $('#khM').classList.add('on')}
+/* ====== Settings ====== */
+function drawSet(){$('#sn').value=SHOP.name;$('#sp').value=SHOP.ph;$('#sg').value=SHOP.gstin;$('#sa').value=SHOP.addr;$('#st').value=SHOP.terms;$('#spin').value='';SHOP.qr?$('#qrp').src=SHOP.qr:$('#qrp').removeAttribute('src')}
+$('#qrf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);
+ im.onload=()=>{const sc=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);SHOP.qr=c.toDataURL('image/png');URL.revokeObjectURL(u);$('#qrp').src=SHOP.qr;toast('QR loaded – press Save settings')};
+ im.onerror=()=>toast('Could not read image');im.src=u};
+$('#ssave').onclick=()=>{const p=$('#spin').value;if(p&&!/^\d{4,8}$/.test(p))return toast('PIN must be 4-8 digits');
+ Object.assign(SHOP,{name:$('#sn').value.trim()||SHOP0.name,ph:$('#sp').value.trim(),gstin:$('#sg').value.trim(),addr:$('#sa').value.trim(),terms:$('#st').value.trim()});
+ if(p)sv('dh_pin',p);if(sv('dh_shop',SHOP))toast('Settings saved')};
+
+/* ====== Sign-in / sign-out ====== */
+const authMsg=e=>({'auth/invalid-credential':'Wrong email or password','auth/wrong-password':'Wrong email or password','auth/user-not-found':'Wrong email or password','auth/invalid-email':'Enter a valid email','auth/too-many-requests':'Too many attempts – wait a few minutes','auth/network-request-failed':'No internet connection','auth/operation-not-allowed':'Enable Email/Password in Firebase Authentication'}[e.code]||'Sign-in failed: '+(e.code||e.message));
+$('#lok').onclick=async()=>{const b=$('#lok');b.disabled=true;try{await signInWithEmailAndPassword(auth,$('#lem').value.trim(),$('#lpw').value);$('#lpw').value='';$('#loginM').classList.remove('on');gate()}catch(e){$('#lerr').textContent=authMsg(e);$('#lerr').hidden=false}b.disabled=false};
+$('#lpw').onkeydown=e=>{if(e.key=='Enter')$('#lok').click()};
+$('#sout').onclick=async()=>{if(!confirm('Sign out? Data stays safe in the cloud; this device’s local copy is cleared.'))return;
+ try{await waitForPendingWrites(db)}catch(e){}
+ ['dh_bills','dh_items','dh_shop','dh_seq','dh_eseq'].forEach(k=>localStorage.removeItem(k));try{sessionStorage.removeItem('dh_ok')}catch(e){}
+ await signOut(auth);location.reload()};
+let ready=false;function initBill(){if(ready)return;ready=true;drawItemsUI();resetForm();tab('dash')}
+</script>
+</body>
+</html>
